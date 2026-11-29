@@ -80,8 +80,9 @@ export class Juggler {
           return;
 
         ActorManagerParent.addJSWindowActors(jugglerActors);
-        // Juggler's frame tree can only reach subframes in the page's process.
         const defaultPrefs = Services.prefs.getDefaultBranch('');
+        defaultPrefs.setBoolPref('remote.juggler.active', true);
+        // Juggler's frame tree can only reach subframes in the page's process.
         defaultPrefs.setIntPref('fission.webContentIsolationStrategy', 0);
         defaultPrefs.setBoolPref('permissions.isolateBy.userContext', true);
 

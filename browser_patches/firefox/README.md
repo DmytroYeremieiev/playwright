@@ -13,7 +13,8 @@ Settings and enterprise policy providers.
 | Firefox services | Firefox Sync, WebRTC, crash reporting, and data-reporting support are enabled in the macOS configuration. Service availability and data submission depend on runtime settings. |
 | Branding and updates | The app uses Mozilla's unofficial Nightly branding. Automatic browser updates are disabled. The build owner must provide security updates. |
 | Playwright sessions | The native control pipe activates Juggler. Cross-site subframes use the page's process and permissions are isolated per browser context. |
-| Native patches in every session | The browser reports `navigator.webdriver` as true, including on a direct launch. Playwright patches also change window focus behavior and permit privileged browser code to request certificate overrides. Ordinary HTTPS validation stays enabled by default. |
+| Automation reporting | `navigator.webdriver` is false on an ordinary desktop launch and true when Playwright controls Firefox. Firefox also checks its native WebDriver services. |
+| Native patches in every session | Playwright patches change window focus behavior and permit privileged browser code to request certificate overrides. Ordinary HTTPS validation stays enabled by default. |
 | Build options | The build omits Mozilla's test harness and debug symbols. Playwright tests run separately against the executable. |
 
 ## Build on macOS
