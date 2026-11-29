@@ -566,9 +566,11 @@ export class TargetRegistry {
 
     const window = Services.ww.openWindow(null, AppConstants.BROWSER_CHROME_URL, '_blank', features, args);
     await waitForWindowReady(window);
-    if (window.gBrowser.browsers.length !== 1)
-      throw new Error(`Unexpected number of tabs in the new window: ${window.gBrowser.browsers.length}`);
-    const browser = window.gBrowser.browsers[0];
+    // Firefox can append its first-run privacy notice after the requested tab.
+    const tab = window.gBrowser.tabs[0];
+    if (!tab || tab.userContextId !== browserContext.userContextId)
+      throw new Error('Could not find the requested tab in the new window');
+    const browser = tab.linkedBrowser;
     const target = await this._waitForTarget(browser);
     if (!background)
       browser.focus();

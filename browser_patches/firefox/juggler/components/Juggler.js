@@ -18,8 +18,7 @@ const helper = new Helper();
 const Cc = Components.classes;
 const Ci = Components.interfaces;
 
-// Register JSWindowActors that will be instantiated for each frame.
-ActorManagerParent.addJSWindowActors({
+const jugglerActors = {
   JugglerFrame: {
     parent: {
       esModuleURI: 'chrome://juggler/content/JugglerFrameParent.jsm',
@@ -42,7 +41,7 @@ ActorManagerParent.addJSWindowActors({
     allFrames: true,
     safeForUntrustedWebProcess: true,
   },
-});
+};
 
 let browserStartupFinishedCallback;
 let browserStartupFinishedPromise = new Promise(x => browserStartupFinishedCallback = x);
@@ -79,6 +78,12 @@ export class Juggler {
         const jugglerPipeFlag = cmdLine.handleFlag('juggler-pipe', false);
         if (!jugglerPipeFlag)
           return;
+
+        ActorManagerParent.addJSWindowActors(jugglerActors);
+        // Juggler's frame tree can only reach subframes in the page's process.
+        const defaultPrefs = Services.prefs.getDefaultBranch('');
+        defaultPrefs.setIntPref('fission.webContentIsolationStrategy', 0);
+        defaultPrefs.setBoolPref('permissions.isolateBy.userContext', true);
 
         this._silent = cmdLine.findFlag('silent', false) >= 0;
         if (this._silent) {
