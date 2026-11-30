@@ -434,19 +434,36 @@ index 360645185a5a3dd6cf1d107c88b114a6f05445ab..b3658c0fb3ef5f64c9a8f09d77a04c54
      return false;
    }
 diff --git a/dom/base/Navigator.cpp b/dom/base/Navigator.cpp
-index f822db52921c5ec85d246431a0555ee11e1c7672..81d421990b75bca470e042a123b0f799bb7ba11f 100644
+index f822db5292..f05c5b0b95 100644
 --- a/dom/base/Navigator.cpp
 +++ b/dom/base/Navigator.cpp
-@@ -2376,7 +2376,8 @@ bool Navigator::Webdriver() {
-   }
- #endif
+@@ -2356,26 +2356,6 @@ dom::ModelContext* Navigator::ModelContext() {
  
--  return false;
-+  // Playwright is automating the browser, so we should pretend to be a webdriver
-+  return true;
+ /* static */
+ bool Navigator::Webdriver() {
+-#ifdef ENABLE_WEBDRIVER
+-  nsCOMPtr<nsIMarionette> marionette = do_GetService(NS_MARIONETTE_CONTRACTID);
+-  if (marionette) {
+-    bool isBrowserAutomationRunning = false;
+-    marionette->GetIsBrowserAutomationRunning(&isBrowserAutomationRunning);
+-    if (isBrowserAutomationRunning) {
+-      return true;
+-    }
+-  }
+-
+-  nsCOMPtr<nsIRemoteAgent> agent = do_GetService(NS_REMOTEAGENT_CONTRACTID);
+-  if (agent) {
+-    bool isBrowserAutomationRunning = false;
+-    agent->GetIsBrowserAutomationRunning(&isBrowserAutomationRunning);
+-    if (isBrowserAutomationRunning) {
+-      return true;
+-    }
+-  }
+-#endif
+-
+   return false;
  }
  
- AutoplayPolicy Navigator::GetAutoplayPolicy(AutoplayPolicyMediaType aType) {
 diff --git a/dom/base/nsContentUtils.cpp b/dom/base/nsContentUtils.cpp
 index c640549a35fb49d1947ab62877b19ed6569d8cc5..52a6fc5f3c564cd2684b54db3e4f24cd545f5cf3 100644
 --- a/dom/base/nsContentUtils.cpp
