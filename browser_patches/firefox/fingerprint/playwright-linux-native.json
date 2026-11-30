@@ -1,0 +1,245 @@
+{
+  "probedAt": "2026-11-29T20:51:06.022Z",
+  "host": {
+    "os": "linux",
+    "arch": "x64",
+    "headless": false,
+    "firefox": "158.0"
+  },
+  "navigator": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+    "platform": "Linux x86_64",
+    "oscpu": "Linux x86_64",
+    "appVersion": "5.0 (X11)",
+    "buildID": "20181001000000",
+    "language": "en-US",
+    "languages": [
+      "en-US",
+      "en"
+    ],
+    "hardwareConcurrency": 32,
+    "maxTouchPoints": 0,
+    "temp": null,
+    "webdriver": true,
+    "webdriverOwnProperty": false,
+    "webdriverGetter": "function webdriver() {\n    [native code]\n}",
+    "pdfViewerEnabled": true,
+    "plugins": 5
+  },
+  "screen": {
+    "width": 2432,
+    "height": 1368,
+    "availWidth": 2432,
+    "availHeight": 1368,
+    "colorDepth": 24,
+    "devicePixelRatio": 1.5789473684210527,
+    "innerWidth": 1280,
+    "innerHeight": 955,
+    "outerWidth": 1371,
+    "outerHeight": 1131
+  },
+  "intl": {
+    "timeZone": "Europe/Istanbul",
+    "locale": "en-US",
+    "timezoneOffsetMinutes": -180
+  },
+  "media": {
+    "prefersDarkScheme": true,
+    "prefersReducedMotion": false,
+    "hover": true,
+    "pointerFine": true
+  },
+  "audio": {
+    "status": "measured",
+    "sampleRate": 44100,
+    "frames": 4096,
+    "pcmSha256": "f7131925cc6b79ba6e1f0225864381e38ef63fe50864b7b67e46e4c178a1a23f"
+  },
+  "webRTC": {
+    "status": "measured",
+    "audioCodecs": [
+      {
+        "channels": 2,
+        "clockRate": 48000,
+        "mimeType": "audio/opus",
+        "sdpFmtpLine": "maxplaybackrate=48000;stereo=1;useinbandfec=1"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/G722"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/PCMU"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/PCMA"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/telephone-event",
+        "sdpFmtpLine": "0-15"
+      }
+    ],
+    "videoCodecs": [
+      {
+        "clockRate": 90000,
+        "mimeType": "video/VP8",
+        "sdpFmtpLine": "max-fs=12288;max-fr=60"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/rtx"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/VP9",
+        "sdpFmtpLine": "max-fs=12288;max-fr=60"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/H264",
+        "sdpFmtpLine": "profile-level-id=42e01f;level-asymmetry-allowed=1;packetization-mode=1"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/H264",
+        "sdpFmtpLine": "profile-level-id=42e01f;level-asymmetry-allowed=1"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/H264",
+        "sdpFmtpLine": "profile-level-id=42001f;level-asymmetry-allowed=1;packetization-mode=1"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/H264",
+        "sdpFmtpLine": "profile-level-id=42001f;level-asymmetry-allowed=1"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/AV1",
+        "sdpFmtpLine": "profile=0;level-idx=9;tier=0"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/ulpfec"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/red"
+      }
+    ],
+    "iceGathering": "complete",
+    "localCandidateTypes": [
+      "",
+      "host/tcp/active",
+      "host/udp"
+    ]
+  },
+  "webgl": {
+    "vendor": "Mozilla",
+    "renderer": "Radeon HD 3200 Graphics, or similar",
+    "unmaskedVendor": "AMD",
+    "unmaskedRenderer": "Radeon HD 3200 Graphics, or similar"
+  },
+  "fonts": {
+    "mac": [],
+    "linux": [
+      "Liberation Sans",
+      "Liberation Serif",
+      "Liberation Mono",
+      "Noto Sans",
+      "Noto Color Emoji",
+      "FreeSans",
+      "Cantarell",
+      "Droid Sans"
+    ]
+  },
+  "canvasSha256": "168aef22737b7202",
+  "requestHeaders": {
+    "host": "127.0.0.1:33611",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "connection": "keep-alive",
+    "upgrade-insecure-requests": "1",
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-site": "none",
+    "sec-fetch-user": "?1",
+    "priority": "u=0, i"
+  },
+  "tls": {
+    "status": "observed",
+    "supportedVersions": [
+      772,
+      771
+    ],
+    "cipherSuites": [
+      4865,
+      4867,
+      4866,
+      49195,
+      49199,
+      52393,
+      52392,
+      49196,
+      49200,
+      49171,
+      49172,
+      156,
+      157,
+      47,
+      53
+    ],
+    "extensions": [
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      34,
+      18,
+      51,
+      43,
+      13,
+      45,
+      28,
+      65037
+    ],
+    "supportedGroups": [
+      4588,
+      29,
+      23,
+      24,
+      25
+    ],
+    "signatureAlgorithms": [
+      1027,
+      1283,
+      1539,
+      2052,
+      2053,
+      2054,
+      1025,
+      1281,
+      1537
+    ],
+    "alpn": [
+      "h2",
+      "http/1.1"
+    ]
+  },
+  "contradictions": [
+    "navigator.webdriver=true"
+  ]
+}

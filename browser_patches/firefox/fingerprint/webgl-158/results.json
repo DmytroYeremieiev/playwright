@@ -1,0 +1,241 @@
+{
+  "sceneSha256": "ae8146bed49073202560767364c48c4009e00fb4a65620dfbfd24cb8e7879e1a",
+  "width": 384,
+  "height": 256,
+  "scope": "SHA-256 of RGBA8 framebuffer bytes in WebGL readPixels order, two redraws per session",
+  "runs": [
+    {
+      "mode": "native-desktop",
+      "session": 1,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": false,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "playwright-headed",
+      "session": 1,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": true,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "playwright-headless",
+      "session": 1,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": true,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "playwright-headed",
+      "session": 2,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": true,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "playwright-headless",
+      "session": 2,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": true,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "native-desktop",
+      "session": 2,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": false,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "playwright-headless",
+      "session": 3,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": true,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "native-desktop",
+      "session": 3,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": false,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    },
+    {
+      "mode": "playwright-headed",
+      "session": 3,
+      "hashes": [
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+        "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93"
+      ],
+      "w": 384,
+      "h": 256,
+      "ua": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+      "webdriver": true,
+      "renderer": "Radeon HD 3200 Graphics, or similar",
+      "attributes": {
+        "alpha": false,
+        "antialias": false,
+        "depth": false,
+        "failIfMajorPerformanceCaveat": false,
+        "powerPreference": "default",
+        "premultipliedAlpha": true,
+        "preserveDrawingBuffer": true,
+        "stencil": false
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "firstSessionPair": [
+        "native-desktop",
+        "playwright-headed"
+      ],
+      "differentPixels": 0,
+      "maxChannelDifference": 0
+    },
+    {
+      "firstSessionPair": [
+        "native-desktop",
+        "playwright-headless"
+      ],
+      "differentPixels": 0,
+      "maxChannelDifference": 0
+    },
+    {
+      "firstSessionPair": [
+        "playwright-headed",
+        "playwright-headless"
+      ],
+      "differentPixels": 0,
+      "maxChannelDifference": 0
+    }
+  ]
+}

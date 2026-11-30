@@ -1,0 +1,18 @@
+{
+  "home": {
+    "status": 200,
+    "finalUrl": "https://www.ft.com/",
+    "title": "Home - Financial Times",
+    "hasSiteContent": true,
+    "challengeDetected": false
+  },
+  "article": {
+    "status": 200,
+    "finalUrl": "https://www.ft.com/content/4d9460a0-1c97-4ee4-9785-5375c8b4d70d",
+    "title": "Subscribe to read",
+    "hasSiteContent": true,
+    "challengeDetected": false
+  },
+  "webdriver": false,
+  "tabs": 1
+}

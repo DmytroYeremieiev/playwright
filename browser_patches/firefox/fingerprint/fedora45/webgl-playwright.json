@@ -1,0 +1,23 @@
+{
+  "mode": "playwright-headed",
+  "width": 384,
+  "height": 256,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+  "webdriver": false,
+  "renderer": "Radeon HD 3200 Graphics, or similar",
+  "attributes": {
+    "alpha": false,
+    "antialias": false,
+    "depth": false,
+    "failIfMajorPerformanceCaveat": false,
+    "powerPreference": "default",
+    "premultipliedAlpha": true,
+    "preserveDrawingBuffer": true,
+    "stencil": false
+  },
+  "hashes": [
+    "7ee1fdb171bceb3e2139b3a9a1ff61e85a04e52fcdd422c37fb88ea432c30ab8",
+    "7ee1fdb171bceb3e2139b3a9a1ff61e85a04e52fcdd422c37fb88ea432c30ab8"
+  ],
+  "redrawsMatch": true
+}

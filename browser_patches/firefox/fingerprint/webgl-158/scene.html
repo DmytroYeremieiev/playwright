@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><title>Firefox 158 WebGL pixel comparison</title>
+<canvas width="384" height="256"></canvas><p id="status">Rendering…</p>
+<script type="module">
+const canvas = document.querySelector('canvas');
+const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false, stencil:false, preserveDrawingBuffer:true});
+const vertex = 'attribute vec2 xy; void main(){gl_Position=vec4(xy,0.,1.);}';
+const fragment = `
+precision highp float;
+const vec3 lightDir = vec3(-0.48,0.80,0.36);
+float sphere(vec3 o,vec3 d,vec3 c,float r){
+  vec3 q=o-c;
+  float b=dot(q,d), h=b*b-dot(q,q)+r*r;
+  if(h<0.0) return 1.0e3;
+  float t=-b-sqrt(h);
+  return t>0.001?t:1.0e3;
+}
+vec3 render(vec2 pixel){
+  vec3 eye=vec3(0.,1.35,4.6);
+  vec3 f=normalize(vec3(0.,0.63,0.)-eye);
+  vec3 right=normalize(cross(f,vec3(0.,1.,0.)));
+  vec3 up=cross(right,f);
+  vec2 uv=(pixel-vec2(192.,128.))/256.;
+  vec3 d=normalize(f*1.35+uv.x*right+uv.y*up);
+  vec3 bg=mix(vec3(.53,.70,.78),vec3(.10,.19,.31),smoothstep(-.14,.25,d.y));
+  vec3 c1=vec3(-.73,.55,-.22),c2=vec3(.63,.40,.35),c3=vec3(.14,.24,-.91);
+  float a=sphere(eye,d,c1,.55), b=sphere(eye,d,c2,.40), c=sphere(eye,d,c3,.24);
+  float floorT=d.y < -.001 ? -eye.y/d.y : 1.0e3;
+  float t=min(min(a,b),min(c,floorT));
+  if(t>=1.0e3) return bg;
+  vec3 p=eye+t*d, n=vec3(0.,1.,0.), color;
+  float shine=.17;
+  if(t==a){n=normalize(p-c1);color=vec3(.87,.25,.085);shine=.65;}
+  else if(t==b){n=normalize(p-c2);color=vec3(.055,.53,.59);shine=.75;}
+  else if(t==c){n=normalize(p-c3);color=vec3(.94,.66,.22);shine=.6;}
+  else {
+    float tile=mod(floor(p.x*1.8)+floor(p.z*1.8),2.);
+    color=mix(vec3(.23,.29,.33),vec3(.43,.50,.52),tile);
+  }
+  vec3 l=normalize(lightDir),o=p+.002*n;
+  float shadow=min(sphere(o,l,c1,.55),min(sphere(o,l,c2,.4),sphere(o,l,c3,.24)))<1.0e3?.38:1.;
+  vec3 lit=color*(.30+.70*max(dot(n,l),0.)*shadow);
+  lit+=vec3(.9,.94,1.)*shine*pow(max(dot(n,normalize(l-d)),0.),48.)*shadow;
+  return mix(lit,bg,smoothstep(5.,20.,t));
+}
+void main(){
+  vec3 rgb=vec3(0.);
+  for(int j=0;j<2;j++)for(int i=0;i<2;i++)
+    rgb+=render(gl_FragCoord.xy+(vec2(float(i),float(j))-.5)*.5);
+  gl_FragColor=vec4(sqrt(clamp(rgb*.25,0.,1.)),1.);
+}`;
+function compile(kind, code) {
+  const shader=gl.createShader(kind); gl.shaderSource(shader,code); gl.compileShader(shader);
+  if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+  return shader;
+}
+function measure(){
+  if(!gl) throw Error('WebGL context unavailable');
+  const program=gl.createProgram();
+  gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));
+  gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));
+  gl.linkProgram(program);
+  if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const xy=gl.getAttribLocation(program,'xy');
+  gl.enableVertexAttribArray(xy);gl.vertexAttribPointer(xy,2,gl.FLOAT,false,0,0);
+  const w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+  gl.viewport(0,0,w,h); gl.disable(gl.DITHER);
+  function draw(){
+    gl.clearColor(1,0,1,1);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    const pixels=new Uint8Array(w*h*4);gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+    const err=gl.getError(); if(err!==gl.NO_ERROR || gl.isContextLost()) throw Error('WebGL error '+err);
+    let s='';for(let i=0;i<pixels.length;i+=8192) s+=String.fromCharCode(...pixels.subarray(i,i+8192));
+    return btoa(s);
+  }
+  const debug=gl.getExtension('WEBGL_debug_renderer_info');
+  return {w,h,ua:navigator.userAgent,webdriver:navigator.webdriver,renderer:debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),attributes:gl.getContextAttributes(),frames:[draw(),draw()]};
+}
+try {
+  const res=await fetch('/frames',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(measure())});
+  if(!res.ok) throw Error('capture response '+res.status);
+  document.querySelector('#status').textContent='Saved'; document.body.dataset.done='yes';
+  if(!navigator.webdriver) setTimeout(()=>window.close(),500);
+} catch(e) { document.body.dataset.error=String(e); await fetch('/failure',{method:'POST',body:String(e)}); }
+</script>

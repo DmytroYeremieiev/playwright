@@ -1,0 +1,239 @@
+{
+  "probedAt": "2026-11-29T21:29:06.970Z",
+  "host": {
+    "os": "linux",
+    "arch": "x64",
+    "headless": true,
+    "firefox": "158.0"
+  },
+  "navigator": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+    "platform": "Linux x86_64",
+    "oscpu": "Linux x86_64",
+    "appVersion": "5.0 (X11)",
+    "buildID": "20181001000000",
+    "language": "en-US",
+    "languages": [
+      "en-US",
+      "en"
+    ],
+    "hardwareConcurrency": 16,
+    "maxTouchPoints": 0,
+    "temp": null,
+    "webdriver": true,
+    "webdriverOwnProperty": false,
+    "webdriverGetter": "function webdriver() {\n    [native code]\n}",
+    "pdfViewerEnabled": true,
+    "plugins": 5
+  },
+  "screen": {
+    "width": 1366,
+    "height": 768,
+    "availWidth": 1366,
+    "availHeight": 768,
+    "colorDepth": 24,
+    "devicePixelRatio": 1,
+    "innerWidth": 1366,
+    "innerHeight": 682,
+    "outerWidth": 1366,
+    "outerHeight": 768
+  },
+  "intl": {
+    "timeZone": "UTC",
+    "locale": "en-US",
+    "timezoneOffsetMinutes": 0
+  },
+  "media": {
+    "prefersDarkScheme": false,
+    "prefersReducedMotion": false,
+    "hover": false,
+    "pointerFine": false
+  },
+  "audio": {
+    "status": "measured",
+    "sampleRate": 44100,
+    "frames": 4096,
+    "pcmSha256": "f7131925cc6b79ba6e1f0225864381e38ef63fe50864b7b67e46e4c178a1a23f"
+  },
+  "webRTC": {
+    "status": "measured",
+    "audioCodecs": [
+      {
+        "channels": 2,
+        "clockRate": 48000,
+        "mimeType": "audio/opus",
+        "sdpFmtpLine": "maxplaybackrate=48000;stereo=1;useinbandfec=1"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/G722"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/PCMU"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/PCMA"
+      },
+      {
+        "channels": 1,
+        "clockRate": 8000,
+        "mimeType": "audio/telephone-event",
+        "sdpFmtpLine": "0-15"
+      }
+    ],
+    "videoCodecs": [
+      {
+        "clockRate": 90000,
+        "mimeType": "video/VP8",
+        "sdpFmtpLine": "max-fs=12288;max-fr=60"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/rtx"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/VP9",
+        "sdpFmtpLine": "max-fs=12288;max-fr=60"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/AV1",
+        "sdpFmtpLine": "profile=0;level-idx=9;tier=0"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/ulpfec"
+      },
+      {
+        "clockRate": 90000,
+        "mimeType": "video/red"
+      }
+    ],
+    "iceGathering": "timeout",
+    "localCandidateTypes": []
+  },
+  "webgl": null,
+  "fonts": {
+    "mac": [],
+    "linux": [
+      "DejaVu Sans",
+      "DejaVu Serif",
+      "Liberation Sans",
+      "Liberation Serif",
+      "Liberation Mono",
+      "Noto Color Emoji",
+      "FreeSans",
+      "WenQuanYi Zen Hei"
+    ]
+  },
+  "canvasSha256": "4e533109858abad8",
+  "requestHeaders": {
+    "host": "127.0.0.1:43095",
+    "user-agent": "Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0",
+    "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "connection": "keep-alive",
+    "upgrade-insecure-requests": "1",
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-site": "none",
+    "sec-fetch-user": "?1",
+    "priority": "u=0, i"
+  },
+  "tls": {
+    "status": "observed",
+    "supportedVersions": [
+      772,
+      771
+    ],
+    "cipherSuites": [
+      4865,
+      4867,
+      4866,
+      49195,
+      49199,
+      52393,
+      52392,
+      49196,
+      49200,
+      49171,
+      49172,
+      156,
+      157,
+      47,
+      53
+    ],
+    "extensions": [
+      23,
+      65281,
+      10,
+      11,
+      35,
+      16,
+      5,
+      34,
+      18,
+      51,
+      43,
+      13,
+      45,
+      28,
+      65037
+    ],
+    "supportedGroups": [
+      4588,
+      29,
+      23,
+      24,
+      25
+    ],
+    "signatureAlgorithms": [
+      1027,
+      1283,
+      1539,
+      2052,
+      2053,
+      2054,
+      1025,
+      1281,
+      1537,
+      515,
+      513
+    ],
+    "alpn": [
+      "h2",
+      "http/1.1"
+    ]
+  },
+  "contradictions": [
+    "WebGL unavailable",
+    "navigator.webdriver=true"
+  ],
+  "container": {
+    "os": "Debian GNU/Linux 12 (bookworm)",
+    "display": null,
+    "waylandDisplay": null,
+    "firefoxUserPrefs": {},
+    "execution": "Docker BuildKit temporary build container",
+    "baseImage": "new-port-buss-tracker:latest",
+    "baseImageId": "sha256:5ea03b0bbe3e49440e12f2d252e9d480a30841bd0195389d06c3daf0c9190bd3",
+    "network": "none (loopback only)",
+    "firefoxDistribution": "Mozilla Linux x86_64 en-US release 158.0",
+    "playwright": "1.63.0"
+  },
+  "webglScene": {
+    "sceneSha256": "ae8146bed49073202560767364c48c4009e00fb4a65620dfbfd24cb8e7879e1a",
+    "width": 384,
+    "height": 256,
+    "format": "RGBA8 in WebGL readPixels row order",
+    "status": "unavailable",
+    "error": "Error: WebGL context unavailable"
+  }
+}

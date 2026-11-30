@@ -1,0 +1,67 @@
+{
+  "excludedPaths": [
+    "probedAt",
+    "canvasSha256",
+    "requestHeaders.host"
+  ],
+  "comparisons": [
+    {
+      "name": "Direct Firefox versus the Fedora reference",
+      "referenceFile": "linux-native.json",
+      "currentFile": "linux-native-fedora45.json",
+      "matchingFields": 68,
+      "expectedImprovements": [],
+      "acceptedEnvironmentDifferences": [
+        {
+          "path": "screen.outerHeight",
+          "reference": 1314,
+          "current": 1240
+        },
+        {
+          "path": "screen.outerWidth",
+          "reference": 1638,
+          "current": 1549
+        }
+      ],
+      "differences": []
+    },
+    {
+      "name": "Playwright Firefox versus the Fedora Playwright reference",
+      "referenceFile": "playwright-linux-native.json",
+      "currentFile": "playwright-fedora45.json",
+      "matchingFields": 65,
+      "expectedImprovements": [
+        {
+          "path": "contradictions",
+          "reference": [
+            "navigator.webdriver=true"
+          ],
+          "current": []
+        },
+        {
+          "path": "navigator.webdriver",
+          "reference": true,
+          "current": false
+        }
+      ],
+      "acceptedEnvironmentDifferences": [
+        {
+          "path": "screen.devicePixelRatio",
+          "reference": 1.5789473684210527,
+          "current": 1.5789474248886108
+        },
+        {
+          "path": "screen.outerHeight",
+          "reference": 1131,
+          "current": 1067
+        },
+        {
+          "path": "screen.outerWidth",
+          "reference": 1371,
+          "current": 1282
+        }
+      ],
+      "differences": []
+    }
+  ]
+}

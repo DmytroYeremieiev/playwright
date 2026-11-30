@@ -1,0 +1,16 @@
+{
+  "referenceHash": "e62559bd7a7cdb027269e584933c4a04f6a9fd4a847aaea7df244599a7be8b93",
+  "directHash": "7ee1fdb171bceb3e2139b3a9a1ff61e85a04e52fcdd422c37fb88ea432c30ab8",
+  "playwrightHash": "7ee1fdb171bceb3e2139b3a9a1ff61e85a04e52fcdd422c37fb88ea432c30ab8",
+  "directMatchesReference": false,
+  "playwrightMatchesReference": false,
+  "directMatchesPlaywright": true,
+  "directVersusPlaywright": {
+    "differentPixels": 0,
+    "totalPixels": 98304,
+    "maxChannelDifference": 0
+  },
+  "directWebdriver": false,
+  "playwrightWebdriver": false,
+  "renderer": "Radeon HD 3200 Graphics, or similar"
+}
