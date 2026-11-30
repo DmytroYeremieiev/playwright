@@ -1,0 +1,6 @@
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-baseline
+ac_add_options --enable-application=browser
+ac_add_options --enable-bootstrap
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+ac_add_options --disable-updater

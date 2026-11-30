@@ -1,0 +1,26 @@
+FROM docker.io/library/fedora:45
+
+RUN dnf -y update && \
+    dnf -y install \
+      ca-certificates \
+      clang \
+      curl \
+      diffutils \
+      findutils \
+      gcc \
+      gcc-c++ \
+      git \
+      llvm \
+      make \
+      python3 \
+      python3-pip \
+      python3.14 \
+      sudo \
+      tar \
+      which \
+      xz \
+      xorg-x11-server-Xvfb \
+      xorg-x11-xauth && \
+    dnf clean all
+
+WORKDIR /opt/playwright

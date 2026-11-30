@@ -1,0 +1,5 @@
+FROM localhost/firefox-158-fedora45-runtime:latest
+
+RUN dnf -y install nodejs && dnf clean all
+
+WORKDIR /opt/playwright

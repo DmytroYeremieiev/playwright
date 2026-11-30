@@ -1,0 +1,7 @@
+work/
+mozbuild/
+cargo/
+rustup/
+results/
+probe/node_modules/
+*.log

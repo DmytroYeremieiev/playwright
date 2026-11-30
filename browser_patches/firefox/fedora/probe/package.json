@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@types/node": "24.10.4",
+    "read-tls-client-hello": "2.0.0"
+  }
+}

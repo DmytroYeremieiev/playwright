@@ -1,0 +1,19 @@
+FROM localhost/firefox-158-fedora45-playwright:latest
+
+RUN dnf -y install \
+      glibc-langpack-en \
+      gnu-free-sans-fonts \
+      google-noto-color-emoji-fonts \
+      google-noto-sans-fonts \
+      liberation-mono-fonts \
+      liberation-sans-fonts \
+      liberation-serif-fonts && \
+    dnf clean all
+
+COPY probe/package.json probe/package-lock.json /opt/probe/
+RUN npm ci --prefix /opt/probe --ignore-scripts --no-audit --no-fund
+COPY probe /opt/probe
+
+ENV TZ=Europe/Istanbul
+ENV LANG=en_US.UTF-8
+WORKDIR /opt/probe

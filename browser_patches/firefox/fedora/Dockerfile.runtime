@@ -1,0 +1,38 @@
+FROM docker.io/library/fedora:45
+
+RUN dnf -y update && \
+    dnf -y install \
+      alsa-lib \
+      atk \
+      at-spi2-atk \
+      cairo \
+      cups-libs \
+      dbus-libs \
+      dbus-x11 \
+      fontconfig \
+      gtk3 \
+      libX11 \
+      libX11-xcb \
+      libXcomposite \
+      libXcursor \
+      libXdamage \
+      libXext \
+      libXfixes \
+      libXi \
+      libXrandr \
+      libXrender \
+      libXtst \
+      libxcb \
+      libxkbcommon \
+      mesa-dri-drivers \
+      mesa-libgbm \
+      openbox \
+      pango \
+      xdpyinfo \
+      xwininfo \
+      xorg-x11-server-Xvfb \
+      xorg-x11-xauth && \
+    dnf clean all
+
+ENV DISPLAY=:99
+WORKDIR /opt/runtime
