@@ -1,3 +1,8 @@
+/* Copyright (c) 2026 The Firefox 158 Fedora contributors.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
 import assert from 'node:assert/strict';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -113,7 +118,8 @@ try {
 
   const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('WebGL capture timed out')), 60000));
   const { report, firstFrame } = await Promise.race([capturePromise, timeout]);
-  if (failure) throw failure;
+  if (failure)
+    throw failure;
   assert.ok(report);
   assert.equal(report.redrawsMatch, true);
   assert.equal(report.webdriver, false);
@@ -122,7 +128,8 @@ try {
   console.log(JSON.stringify(report, null, 2));
 } finally {
   server.close();
-  if (browser) await browser.close();
+  if (browser)
+    await browser.close();
   if (directFirefox && directFirefox.exitCode === null && directFirefox.signalCode === null)
     directFirefox.kill('SIGTERM');
 }

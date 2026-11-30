@@ -1,3 +1,8 @@
+/* Copyright (c) 2026 The Firefox 158 Fedora contributors.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import type { IncomingHttpHeaders } from 'node:http';
@@ -82,14 +87,16 @@ export async function collectFingerprint({ macFonts, linuxFonts, tlsUrl }: typeo
     let timer: number | undefined;
     const candidates = new Set<string>();
     connection.onicecandidate = ({ candidate }) => {
-      if (candidate) candidates.add([candidate.type, candidate.protocol, candidate.tcpType].filter(Boolean).join('/'));
+      if (candidate)
+        candidates.add([candidate.type, candidate.protocol, candidate.tcpType].filter(Boolean).join('/'));
     };
     try {
       connection.createDataChannel('probe');
       const offer = await connection.createOffer();
       const gathered = new Promise<string>(resolve => {
         connection.onicegatheringstatechange = () => {
-          if (connection.iceGatheringState === 'complete') resolve('complete');
+          if (connection.iceGatheringState === 'complete')
+            resolve('complete');
         };
         timer = window.setTimeout(() => resolve('timeout'), 1500);
       });
@@ -137,11 +144,11 @@ export async function collectFingerprint({ macFonts, linuxFonts, tlsUrl }: typeo
   const debug = gl?.getExtension('WEBGL_debug_renderer_info');
   const webgl = gl
     ? {
-        vendor: gl.getParameter(gl.VENDOR),
-        renderer: gl.getParameter(gl.RENDERER),
-        unmaskedVendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : null,
-        unmaskedRenderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null,
-      }
+      vendor: gl.getParameter(gl.VENDOR),
+      renderer: gl.getParameter(gl.RENDERER),
+      unmaskedVendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : null,
+      unmaskedRenderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null,
+    }
     : null;
 
   const art = document.createElement('canvas');
@@ -252,25 +259,27 @@ export function formatFingerprint(
   const renderer = `${report.webgl?.renderer ?? ''} ${report.webgl?.unmaskedRenderer ?? ''}`;
   if (/llvmpipe|mesa offscreen|swiftshader|softpipe/i.test(renderer))
     contradictions.push(`software WebGL renderer=${renderer.trim()}`);
-  if (!report.webgl) contradictions.push('WebGL unavailable');
-  if (report.navigator.webdriver) contradictions.push('navigator.webdriver=true');
+  if (!report.webgl)
+    contradictions.push('WebGL unavailable');
+  if (report.navigator.webdriver)
+    contradictions.push('navigator.webdriver=true');
   const uaHeader = requestHeaders['user-agent'];
   if (uaHeader !== report.navigator.userAgent)
     contradictions.push(`User-Agent header differs from navigator: ${uaHeader}`);
 
   return JSON.stringify(
-    {
-      probedAt: new Date().toISOString(),
-      ...(simulateWebdriverFalse && { simulatedWebdriver: false }),
-      host: { os: process.platform, arch: process.arch, headless, firefox },
-      ...report,
-      canvasSha256: createHash('sha256').update(canvasDataUrl).digest('hex').slice(0, 16),
-      requestHeaders,
-      tls,
-      contradictions,
-    },
-    null,
-    2,
+      {
+        probedAt: new Date().toISOString(),
+        ...(simulateWebdriverFalse && { simulatedWebdriver: false }),
+        host: { os: process.platform, arch: process.arch, headless, firefox },
+        ...report,
+        canvasSha256: createHash('sha256').update(canvasDataUrl).digest('hex').slice(0, 16),
+        requestHeaders,
+        tls,
+        contradictions,
+      },
+      null,
+      2,
   );
 }
 

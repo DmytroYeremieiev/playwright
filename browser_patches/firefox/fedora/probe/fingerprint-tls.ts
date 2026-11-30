@@ -1,3 +1,8 @@
+/* Copyright (c) 2026 The Firefox 158 Fedora contributors.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
 // Observe the browser's first TLS message on a fresh loopback port; no certificate setup is needed.
 import { once } from 'node:events';
 import { createServer, type AddressInfo, type Socket } from 'node:net';
@@ -29,7 +34,8 @@ export async function startTlsProbe() {
       const hello = await readTlsClientHello(socket);
       report = describeHello(hello);
     } catch {
-      if (report.status !== 'observed') report = { status: 'unreadable' };
+      if (report.status !== 'observed')
+        report = { status: 'unreadable' };
     } finally {
       socket.destroy();
     }
@@ -40,8 +46,10 @@ export async function startTlsProbe() {
   const deadline = setTimeout(finish, 15000);
   function finish() {
     clearTimeout(deadline);
-    if (server.listening) server.close();
-    for (const socket of sockets) socket.destroy();
+    if (server.listening)
+      server.close();
+    for (const socket of sockets)
+      socket.destroy();
     return report;
   }
   return { url: `https://127.0.0.1:${port}/`, finish };

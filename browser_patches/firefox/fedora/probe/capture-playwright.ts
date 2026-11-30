@@ -1,3 +1,8 @@
+/* Copyright (c) 2026 The Firefox 158 Fedora contributors.
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
 import { createServer, type IncomingHttpHeaders } from 'node:http';
 import { mkdir, writeFile } from 'node:fs/promises';
 import type { AddressInfo } from 'node:net';
@@ -7,7 +12,8 @@ import { firefox } from '/opt/playwright/packages/playwright/index.mjs';
 
 let requestHeaders: IncomingHttpHeaders = {};
 const server = createServer((req, res) => {
-  if (req.url === '/') requestHeaders = req.headers;
+  if (req.url === '/')
+    requestHeaders = req.headers;
   res.writeHead(req.url === '/' ? 200 : 404, { 'content-type': 'text/html' });
   res.end('<!doctype html><title>probe</title><body></body>');
 });
