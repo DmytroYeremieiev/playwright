@@ -284,8 +284,12 @@ export class PageHandler {
     this._pageNetwork.fulfillInterceptedRequest(requestId, status, statusText, headers, base64body);
   }
 
-  async ['Page.setFileInputFiles'](options) {
-    return await this._contentPage.send('setFileInputFiles', options);
+  async ['Page.setFileInputFiles']({frameId, objectId, files}) {
+    // Resolve the paths in the browser process. The page receives only the selected files.
+    const isDirectory = files.length === 1 && (await IOUtils.stat(files[0])).type === 'directory';
+    const inputFiles = isDirectory ? await new Directory(files[0]).getFiles(true) :
+      await Promise.all(files.map(path => File.createFromFileName(path)));
+    return await this._contentPage.send('setFileInputFiles', {frameId, objectId, files: inputFiles});
   }
 
   async ['Page.setEmulatedMedia']({colorScheme, type, reducedMotion, forcedColors, contrast}) {

@@ -369,20 +369,14 @@ export class PageAgent {
     return { remoteObject: context.rawValueToRemoteObject(unsafeObject) };
   }
 
-  async _setFileInputFiles({objectId, frameId, files}) {
+  _setFileInputFiles({objectId, frameId, files}) {
     const frame = this._frameTree.frame(frameId);
     if (!frame)
       throw new Error('Failed to find frame with id = ' + frameId);
     const unsafeObject = frame.unsafeObject(objectId);
     if (!unsafeObject)
       throw new Error('Object is not input!');
-    let nsFiles;
-    if (unsafeObject.webkitdirectory) {
-      nsFiles = await new Directory(files[0]).getFiles(true);
-    } else {
-      nsFiles = await Promise.all(files.map(filePath => File.createFromFileName(filePath)));
-    }
-    unsafeObject.mozSetFileArray(nsFiles);
+    unsafeObject.mozSetFileArray(files);
     const events = [
       new (frame.domWindow().Event)('input', { bubbles: true, cancelable: true, composed: true }),
       new (frame.domWindow().Event)('change', { bubbles: true, cancelable: true, composed: true }),
