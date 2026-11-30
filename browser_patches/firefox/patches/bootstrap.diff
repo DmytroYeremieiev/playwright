@@ -1537,6 +1537,19 @@ index c1f021eb99981073382bf095b5e6c6bae9447132..6ff700933208778c6ab0d66a6c745c3c
    nsresult rv = NS_OK;
    nsCOMPtr<nsIContentSecurityPolicy> preloadCsp = mDocument->GetPreloadCsp();
    if (!preloadCsp) {
+diff --git a/security/manager/ssl/EnabledSignatureSchemes.h b/security/manager/ssl/EnabledSignatureSchemes.h
+index 7d8573a749..50464836fb 100644
+--- a/security/manager/ssl/EnabledSignatureSchemes.h
++++ b/security/manager/ssl/EnabledSignatureSchemes.h
+@@ -22,8 +22,6 @@
+   SCHEME(ssl_sig_rsa_pkcs1_sha256, "RSA-PKCS1-SHA256")        \
+   SCHEME(ssl_sig_rsa_pkcs1_sha384, "RSA-PKCS1-SHA384")        \
+   SCHEME(ssl_sig_rsa_pkcs1_sha512, "RSA-PKCS1-SHA512")        \
+-  SCHEME(ssl_sig_ecdsa_sha1, "ECDSA-SHA1")                    \
+-  SCHEME(ssl_sig_rsa_pkcs1_sha1, "RSA-PKCS1-SHA1")            \
+   SCHEME(ssl_sig_mldsa44, "ML-DSA-44")                        \
+   SCHEME(ssl_sig_mldsa65, "ML-DSA-65")                        \
+   SCHEME(ssl_sig_mldsa87, "ML-DSA-87")
 diff --git a/security/manager/ssl/nsCertOverrideService.cpp b/security/manager/ssl/nsCertOverrideService.cpp
 index 30ca5460270a85687a4ebdd1188719b5c64ac47b..049725c879da947e0f48ec3d949e460db7b136dc 100644
 --- a/security/manager/ssl/nsCertOverrideService.cpp
