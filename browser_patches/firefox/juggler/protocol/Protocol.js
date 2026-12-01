@@ -54,6 +54,7 @@ browserTypes.Geolocation = {
 browserTypes.DownloadOptions = {
   behavior: t.Optional(t.Enum(['saveToDisk', 'cancel'])),
   downloadsDir: t.Optional(t.String),
+  legacyInterceptor: t.Optional(t.Boolean),
 };
 
 const pageTypes = {};
