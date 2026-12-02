@@ -47,6 +47,7 @@ const ignores = [
   "output/",
   "**/playwright-report/",
   "examples",
+  "firefox/",
   "packages/*/lib/",
   "packages/playwright-core/bundles/utils/src/third_party/",
   "packages/utils/webp/webp_codec.js",

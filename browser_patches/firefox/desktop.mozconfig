@@ -1,0 +1,7 @@
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-desktop
+ac_add_options --enable-application=browser
+ac_add_options --enable-bootstrap
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+# Install new builds of this fork with the matching Playwright client.
+ac_add_options --disable-updater

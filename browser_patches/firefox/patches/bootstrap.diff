@@ -340,20 +340,6 @@ index 9023e350445fb263874149da6d842b3ac6aae925..ba719369401534cf0d6755281ac28d32
      // 2. If the contents of elements is equal to the contents of this's cached
      // attr-associated elements, then return this's cached attr-associated
      // elements object.
-diff --git a/dom/base/Navigator.cpp b/dom/base/Navigator.cpp
-index 2019f1f1ab16188342f6921d47039cabbb890605..ff974fa925e8554de7862d96431657dd1015e24f 100644
---- a/dom/base/Navigator.cpp
-+++ b/dom/base/Navigator.cpp
-@@ -2396,7 +2396,8 @@ bool Navigator::Webdriver() {
-   }
- #endif
- 
--  return false;
-+  // Playwright is automating the browser, so we should pretend to be a webdriver
-+  return true;
- }
- 
- AutoplayPolicy Navigator::GetAutoplayPolicy(AutoplayPolicyMediaType aType) {
 diff --git a/dom/base/nsContentUtils.cpp b/dom/base/nsContentUtils.cpp
 index a741bd473bec552ab5f95e28fab4168cb3eaa3d5..cb0d6a5aeb82a19cd551b3ac8ae493403b175a4d 100644
 --- a/dom/base/nsContentUtils.cpp

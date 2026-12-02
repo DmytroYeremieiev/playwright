@@ -3,6 +3,22 @@
 - Use 80% of the way to ASD-STE100 when talking to me
 - No jargon, metaphors, or invented shorthands in replies
 
+### Process Guides
+
+The process guides adopted from `ai-template` are reference material. Use them only where they agree with the Playwright rules in this file. This file takes precedence in a conflict.
+
+- [Process index](docs/process/README.md)
+- [Task process](docs/process/task.md)
+- [Decision process](docs/process/decisions.md)
+- [Bucket process](docs/process/buckets.md)
+- [Testing process](docs/process/testing.md)
+- [Documentation process](docs/process/documentation.md)
+- [Commit process](docs/process/commits.md)
+- [Traceability process](docs/process/traceability.md)
+- [Writing process](docs/process/writing.md)
+
+Do not apply the template's startup-hook, spec-first enforcement, backend, UI, or product-stack requirements until the owner approves the required tooling and Playwright-specific changes.
+
 ### Monorepo Packages
 
 | Package | npm name | Purpose |
